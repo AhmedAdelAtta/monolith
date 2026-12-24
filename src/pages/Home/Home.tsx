@@ -1,6 +1,13 @@
 import { useOutletContext } from "react-router-dom";
+
 import type { LayoutContext } from "../../components/layout/MainLayout";
+
 import Hero from "./components/Hero/Hero";
+import Manifesto from "./components/Manifesto/Manifesto";
+import SelectedWorks from "./components/SelectedWorks/SelectedWorks";
+import Philosophy from "./components/Philosophy/Philosophy";
+import StudioPreview from "./components/StudioPreview/StudioPreview";
+import ContactCTA from "./components/ContactCTA/ContactCTA";
 
 export default function Home() {
   const { ready } = useOutletContext<LayoutContext>();
@@ -8,16 +15,11 @@ export default function Home() {
   return (
     <>
       <Hero ready={ready} />
-
-      <section className="container section-spacing">
-        <p className="technical-label">02 / The Monolith Principle</p>
-
-        <h2 className="section-heading">
-          Architecture
-          <br />
-          beyond form.
-        </h2>
-      </section>
+      <Manifesto />
+      <SelectedWorks />
+      <Philosophy />
+      <StudioPreview />
+      <ContactCTA />
     </>
   );
 }
