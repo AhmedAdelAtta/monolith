@@ -1,0 +1,30 @@
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-shrink: 0;
+}
+
+.symbol {
+  width: 25px;
+  height: 35px;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.8vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  line-height: 1;
+}
+
+@media (max-width: 767px) {
+  .symbol {
+    width: 19px;
+    height: 27px;
+  }
+
+  .brand {
+    gap: 0.55rem;
+  }
+}

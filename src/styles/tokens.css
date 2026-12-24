@@ -1,0 +1,47 @@
+:root {
+  /* Colours */
+  --color-limestone: #e8e6df;
+  --color-carbon: #141414;
+  --color-concrete: #999991;
+  --color-oxide: #b84b32;
+  --color-paper: #f5f4ef;
+
+  --color-background: var(--color-limestone);
+  --color-text: var(--color-carbon);
+  --color-accent: var(--color-oxide);
+  --color-muted: #66665f;
+  --color-border: rgba(20, 20, 20, 0.18);
+
+  /* Typography */
+  --font-display: "Space Grotesk Variable", sans-serif;
+  --font-body: "Manrope Variable", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --text-xs: 0.6875rem;
+  --text-sm: 0.8125rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.5rem, 3vw, 3rem);
+  --text-heading: clamp(3rem, 7vw, 8rem);
+  --text-display: clamp(4rem, 12vw, 13rem);
+
+  /* Layout */
+  --page-gutter: clamp(1.25rem, 4vw, 5rem);
+  --grid-gap: clamp(0.75rem, 2vw, 2rem);
+  --section-space: clamp(5rem, 12vw, 12rem);
+  --header-height: 80px;
+
+  /* Animation */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --duration-fast: 200ms;
+  --duration-normal: 500ms;
+  --duration-slow: 1000ms;
+
+  /* Layers */
+  --z-header: 100;
+  --z-menu: 200;
+  --z-transition: 300;
+  --z-preloader: 400;
+  --z-cursor: 500;
+}
