@@ -148,8 +148,8 @@ export default function Projects() {
     { scope: root },
   );
 
-  const updateLayout = contextSafe(
-    (nextCategory: Category, nextView: ViewMode) => {
+  const updateLayout = (nextCategory: Category, nextView: ViewMode) => {
+    contextSafe(() => {
       if (nextCategory === category && nextView === view) {
         return;
       }
@@ -210,8 +210,8 @@ export default function Projects() {
           ScrollTrigger.refresh();
         },
       });
-    },
-  );
+    })();
+  };
 
   return (
     <section ref={root} className={styles.archive}>
