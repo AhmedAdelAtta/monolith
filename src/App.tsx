@@ -1,5 +1,6 @@
 import { Link, Route, Routes } from "react-router-dom";
 
+import PublicContentProvider from "./content/PublicContentProvider";
 import MainLayout from "./components/layout/MainLayout";
 import SmoothScrollProvider from "./providers/SmoothScrollProvider";
 
@@ -23,17 +24,19 @@ function NotFound() {
 
 export default function App() {
   return (
-    <SmoothScrollProvider>
-      <Routes>
-        <Route element={<MainLayout />}>
-          <Route index element={<Home />} />
-          <Route path="projects" element={<Projects />} />
-          <Route path="projects/:slug" element={<ProjectDetails />} />
-          <Route path="studio" element={<Studio />} />
-          <Route path="contact" element={<Contact />} />
-          <Route path="*" element={<NotFound />} />
-        </Route>
-      </Routes>
-    </SmoothScrollProvider>
+    <PublicContentProvider>
+      <SmoothScrollProvider>
+        <Routes>
+          <Route element={<MainLayout />}>
+            <Route index element={<Home />} />
+            <Route path="projects" element={<Projects />} />
+            <Route path="projects/:slug" element={<ProjectDetails />} />
+            <Route path="studio" element={<Studio />} />
+            <Route path="contact" element={<Contact />} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
+        </Routes>
+      </SmoothScrollProvider>
+    </PublicContentProvider>
   );
 }

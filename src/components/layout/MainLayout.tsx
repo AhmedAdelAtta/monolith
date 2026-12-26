@@ -1,3 +1,6 @@
+import ContentLink from "../../content/ContentLink";
+import SiteMetadata from "../../content/SiteMetadata";
+import { usePublicContent, useSection } from "../../content/siteContent";
 import { useCallback, useState } from "react";
 import { Outlet } from "react-router-dom";
 import Header from "../navigation/Header/Header";
@@ -8,6 +11,8 @@ export interface LayoutContext {
 }
 
 export default function MainLayout() {
+  const publicContent = usePublicContent();
+  const { content: footer } = useSection("footer");
   const [ready, setReady] = useState(false);
 
   const handlePreloaderComplete = useCallback(() => {
@@ -16,6 +21,7 @@ export default function MainLayout() {
 
   return (
     <>
+      <SiteMetadata />
       {!ready && <Preloader onComplete={handlePreloaderComplete} />}
 
       <div inert={!ready}>
@@ -26,7 +32,15 @@ export default function MainLayout() {
         <Header />
 
         <main id="main-content">
-          <Outlet context={{ ready }} />
+          {publicContent ? (
+            <Outlet context={{ ready }} />
+          ) : (
+            ready && (
+              <p className="container section-spacing" role="status">
+                Loading MONOLITH…
+              </p>
+            )
+          )}
         </main>
 
         <footer
@@ -36,8 +50,33 @@ export default function MainLayout() {
             borderTop: "1px solid var(--color-border)",
           }}
         >
-          © {new Date().getFullYear()} MONOLITH — Architecture &amp; Spatial
-          Design
+          {footer.statement && <p>{footer.statement}</p>}
+          {footer.navigationLinks.length > 0 && (
+            <nav aria-label="Footer navigation">
+              {footer.navigationLinks.map((link, index) => (
+                <p key={index}>
+                  <ContentLink link={link} />
+                </p>
+              ))}
+            </nav>
+          )}
+          {footer.socialLinks.map((link, index) => (
+            <p key={index}>
+              <a href={link.href}>{link.platform}</a>
+            </p>
+          ))}
+          {footer.contactEmail && (
+            <p>
+              <a href={`mailto:${footer.contactEmail}`}>
+                {footer.contactEmail}
+              </a>
+            </p>
+          )}
+          {footer.copyright && (
+            <p>
+              © {new Date().getFullYear()} {footer.copyright}
+            </p>
+          )}
         </footer>
       </div>
     </>

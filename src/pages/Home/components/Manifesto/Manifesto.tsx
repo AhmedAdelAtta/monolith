@@ -1,3 +1,4 @@
+import { useSection } from "../../../../content/siteContent";
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -6,10 +7,9 @@ import styles from "../../Home.module.css";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-const statement =
-  "Architecture is not merely the creation of space. It is the removal of everything unnecessary.";
-
 export default function Manifesto() {
+  const { statement, eyebrow, description } =
+    useSection("homepage").content.manifesto;
   const root = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -53,7 +53,7 @@ export default function Manifesto() {
   return (
     <section ref={root} className={styles.manifesto}>
       <div className={styles.sectionMeta}>
-        <span>02 / Manifesto</span>
+        <span>{eyebrow}</span>
         <span>M — 001</span>
       </div>
 
@@ -75,7 +75,7 @@ export default function Manifesto() {
       </div>
 
       <div className={styles.manifestoBottom}>
-        <span>Less form. More meaning.</span>
+        <span>{description}</span>
         <span className={styles.cross}>+</span>
       </div>
     </section>

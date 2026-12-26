@@ -1,5 +1,6 @@
+import { useSection } from "../../../../content/siteContent";
+import ContentLink from "../../../../content/ContentLink";
 import { useRef } from "react";
-import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -12,6 +13,12 @@ interface HeroProps {
 }
 
 export default function Hero({ ready }: HeroProps) {
+  const page = useSection("homepage");
+  const { hero } = page.content;
+  const heroImage = page.image(hero.imageMediaId, {
+    src: "/images/projects/the-void/cover.webp",
+    alt: "Monumental concrete architecture with dramatic geometric forms",
+  });
   const root = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -121,16 +128,18 @@ export default function Hero({ ready }: HeroProps) {
       </div>
 
       <div className={styles.imageFrame} data-hero-image>
-        <img
-          className={styles.image}
-          data-parallax
-          src="/images/projects/the-void/cover.webp"
-          alt="Monumental concrete architecture with dramatic geometric forms"
-          fetchPriority="high"
-          onError={(event) => {
-            event.currentTarget.hidden = true;
-          }}
-        />
+        {heroImage && (
+          <img
+            className={styles.image}
+            data-parallax
+            src={heroImage.src}
+            alt={heroImage.alt}
+            fetchPriority="high"
+            onError={(event) => {
+              event.currentTarget.hidden = true;
+            }}
+          />
+        )}
 
         <div className={styles.imageOverlay} />
 
@@ -166,33 +175,32 @@ export default function Hero({ ready }: HeroProps) {
 
         <div className={styles.imageAnnotation} data-hero-meta>
           <span>FIG. 01</span>
-          <span>MASS / VOID / LIGHT</span>
+          <span>{hero.imageLabel}</span>
         </div>
       </div>
 
       <div className={styles.content}>
         <div className={styles.eyebrow} data-hero-meta>
           <span>01 /</span>
-          Architecture without compromise
+          {hero.eyebrow}
         </div>
 
         <h1 className={styles.title}>
-          {["SPACE.", "FORM.", "SILENCE."].map((word) => (
-            <span className={styles.wordMask} key={word}>
+          {hero.titleLines.map((word, index) => (
+            <span className={styles.wordMask} key={index}>
               <span data-hero-word>{word}</span>
             </span>
           ))}
         </h1>
 
         <p className={styles.description} data-hero-meta>
-          We design architectural spaces where structure, light and materiality
-          create lasting meaning.
+          {hero.description}
         </p>
 
-        <Link to="/projects" className={styles.explore} data-hero-meta>
-          Explore our work
+        <ContentLink link={hero.cta} className={styles.explore} data-hero-meta>
+          {hero.cta.label}
           <span aria-hidden="true">↗</span>
-        </Link>
+        </ContentLink>
       </div>
 
       <div className={styles.bottom} data-hero-meta>

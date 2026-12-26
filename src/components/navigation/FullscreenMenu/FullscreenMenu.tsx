@@ -1,13 +1,7 @@
 import { useEffect, useRef } from "react";
-import { NavLink } from "react-router-dom";
+import ContentLink from "../../../content/ContentLink";
+import { useSection } from "../../../content/siteContent";
 import styles from "./FullscreenMenu.module.css";
-
-const links = [
-  { label: "Home", path: "/" },
-  { label: "Projects", path: "/projects" },
-  { label: "Studio", path: "/studio" },
-  { label: "Contact", path: "/contact" },
-];
 
 interface FullscreenMenuProps {
   open: boolean;
@@ -15,6 +9,9 @@ interface FullscreenMenuProps {
 }
 
 export default function FullscreenMenu({ open, onClose }: FullscreenMenuProps) {
+  const { content } = useSection("navigation");
+  const { content: branding } = useSection("branding");
+  const links = content.cta ? [...content.links, content.cta] : content.links;
   const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -40,7 +37,7 @@ export default function FullscreenMenu({ open, onClose }: FullscreenMenuProps) {
     >
       <div className={styles.inner}>
         <div className={styles.top}>
-          <span className={styles.brand}>MONOLITH</span>
+          <span className={styles.brand}>{branding.siteName}</span>
 
           <button className={styles.close} onClick={onClose} autoFocus>
             Close <span aria-hidden="true">×</span>
@@ -49,24 +46,26 @@ export default function FullscreenMenu({ open, onClose }: FullscreenMenuProps) {
 
         <nav className={styles.navigation} aria-label="Full-screen navigation">
           {links.map((link, index) => (
-            <div className={styles.row} key={link.path}>
-              <NavLink
-                to={link.path}
-                end={link.path === "/"}
+            <div className={styles.row} key={index}>
+              <ContentLink
+                link={link}
+                nav
                 onClick={onClose}
                 className={styles.link}
                 style={{
                   animationDelay: `${index * 90}ms`,
                 }}
               >
-                <span className={styles.number}>0{index + 1}</span>
+                <span className={styles.number}>
+                  {String(index + 1).padStart(2, "0")}
+                </span>
 
                 <span>{link.label}.</span>
 
                 <span className={styles.arrow} aria-hidden="true">
                   ↗
                 </span>
-              </NavLink>
+              </ContentLink>
             </div>
           ))}
         </nav>

@@ -4,7 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
-import { projects, getProjectBySlug } from "../../data/projects";
+import { useProjects } from "../../content/siteContent";
 import type { Project } from "../../types/project";
 import type { LayoutContext } from "../../components/layout/MainLayout";
 
@@ -376,17 +376,19 @@ function ProjectCaseStudy({
 
       <figure className={styles.heroFigure}>
         <div className={styles.heroFrame} data-project-hero>
-          <img
-            src={project.cover.src}
-            alt={project.cover.alt}
-            className={styles.heroImage}
-            data-project-hero-image
-            fetchPriority="high"
-            decoding="async"
-            onError={(event) => {
-              event.currentTarget.hidden = true;
-            }}
-          />
+          {project.cover && (
+            <img
+              src={project.cover.src}
+              alt={project.cover.alt}
+              className={styles.heroImage}
+              data-project-hero-image
+              fetchPriority="high"
+              decoding="async"
+              onError={(event) => {
+                event.currentTarget.hidden = true;
+              }}
+            />
+          )}
 
           <div className={styles.heroOverlay} />
 
@@ -556,10 +558,12 @@ function ProjectCaseStudy({
 
         <Link to={`/projects/${nextProject.slug}`} className={styles.nextLink}>
           <div className={styles.nextImage} data-next-reveal>
-            <DistortionImage
-              src={nextProject.cover.src}
-              alt={nextProject.cover.alt}
-            />
+            {nextProject.cover && (
+              <DistortionImage
+                src={nextProject.cover.src}
+                alt={nextProject.cover.alt}
+              />
+            )}
 
             <div className={styles.nextImageOverlay} />
           </div>
@@ -602,7 +606,8 @@ function ProjectCaseStudy({
 export default function ProjectDetails() {
   const { slug } = useParams<{ slug: string }>();
 
-  const project = slug ? getProjectBySlug(slug) : undefined;
+  const projects = useProjects() ?? [];
+  const project = projects.find((item) => item.slug === slug);
 
   if (!project) {
     return (

@@ -1,0 +1,223 @@
+{
+  "homepage": {
+    "hero": {
+      "eyebrow": "Architecture without compromise",
+      "titleLines": ["SPACE.", "FORM.", "SILENCE."],
+      "description": "We design architectural spaces where structure, light and materiality create lasting meaning.",
+      "imageMediaId": null,
+      "imageLabel": "MASS / VOID / LIGHT",
+      "cta": {
+        "label": "Explore our work",
+        "href": "/projects",
+        "external": false
+      }
+    },
+    "manifesto": {
+      "eyebrow": "02 / Manifesto",
+      "statement": "Architecture is not merely the creation of space. It is the removal of everything unnecessary.",
+      "description": "Less form. More meaning."
+    },
+    "selectedWorks": {
+      "eyebrow": "03 / Selected Works",
+      "title": "Structures of meaning.",
+      "description": "",
+      "cta": {
+        "label": "All projects",
+        "href": "/projects",
+        "external": false
+      }
+    },
+    "philosophy": {
+      "eyebrow": "04 / The Philosophy",
+      "title": "Form follows\nintention.",
+      "description": "Every line has a purpose. Every material has a voice. Every space has a reason to exist.",
+      "imageMediaId": null,
+      "principles": [
+        {
+          "title": "Material honesty",
+          "description": "Materials expressed in their natural and essential form."
+        },
+        {
+          "title": "Spatial clarity",
+          "description": "Architecture defined by proportion, movement and purpose."
+        },
+        {
+          "title": "Controlled light",
+          "description": "Light and shadow treated as architectural materials."
+        }
+      ]
+    },
+    "studioPreview": {
+      "eyebrow": "Architecture beyond convention",
+      "title": "We question\nthe expected.",
+      "description": "MONOLITH is an independent architecture and spatial design practice exploring the relationship between human experience, materiality and the built environment.\n\nOur approach begins with reduction. We remove the unnecessary to reveal the essential.",
+      "imageMediaId": null,
+      "statistics": [
+        {
+          "value": "04",
+          "label": "Concept projects"
+        },
+        {
+          "value": "04",
+          "label": "Architectural disciplines"
+        },
+        {
+          "value": "01",
+          "label": "Design philosophy"
+        }
+      ],
+      "cta": {
+        "label": "Discover the studio",
+        "href": "/studio",
+        "external": false
+      }
+    },
+    "contactCta": {
+      "eyebrow": "06 / Start a conversation",
+      "titleLines": ["LET'S", "BUILD."],
+      "description": "Space. Form. Silence.",
+      "cta": {
+        "label": "Contact the studio",
+        "href": "/contact",
+        "external": false
+      }
+    }
+  },
+  "studio": {
+    "eyebrow": "03 / The studio",
+    "title": "Beyond form.",
+    "introduction": "MONOLITH is an independent architecture and spatial design practice exploring the relationship between human experience, materiality and the built environment.",
+    "heroMediaId": null,
+    "story": {
+      "title": "Independent by design",
+      "description": "Our approach begins with reduction. We remove the unnecessary to reveal the essential.",
+      "imageMediaId": null
+    },
+    "philosophy": {
+      "title": "Form follows intention.",
+      "description": "",
+      "principles": [
+        {
+          "title": "Material honesty",
+          "description": "Materials expressed in their natural and essential form."
+        },
+        {
+          "title": "Spatial clarity",
+          "description": "Architecture defined by proportion, movement and purpose."
+        },
+        {
+          "title": "Controlled light",
+          "description": "Light and shadow treated as architectural materials."
+        }
+      ]
+    },
+    "statistics": [
+      {
+        "value": "04",
+        "label": "Concept projects"
+      },
+      {
+        "value": "04",
+        "label": "Architectural disciplines"
+      },
+      {
+        "value": "01",
+        "label": "Design philosophy"
+      }
+    ],
+    "team": [],
+    "cta": {
+      "label": "Contact the studio",
+      "href": "/contact",
+      "external": false
+    }
+  },
+  "contact": {
+    "eyebrow": "04 / Inquiries",
+    "title": "Let's build.",
+    "introduction": "",
+    "email": "",
+    "phone": "",
+    "address": "",
+    "officeHours": "",
+    "imageMediaId": null,
+    "socialLinks": []
+  },
+  "branding": {
+    "siteName": "MONOLITH",
+    "tagline": "Architecture & Spatial Design",
+    "logoMediaId": null,
+    "faviconMediaId": null,
+    "defaultSocialImageMediaId": null
+  },
+  "navigation": {
+    "links": [
+      {
+        "label": "Home",
+        "href": "/",
+        "external": false
+      },
+      {
+        "label": "Projects",
+        "href": "/projects",
+        "external": false
+      },
+      {
+        "label": "Studio",
+        "href": "/studio",
+        "external": false
+      },
+      {
+        "label": "Contact",
+        "href": "/contact",
+        "external": false
+      }
+    ],
+    "cta": null
+  },
+  "footer": {
+    "statement": "",
+    "copyright": "MONOLITH — Architecture & Spatial Design",
+    "navigationLinks": [],
+    "socialLinks": [],
+    "contactEmail": ""
+  },
+  "seo": {
+    "default": {
+      "title": "MONOLITH — Architecture & Spatial Design",
+      "description": "MONOLITH is an independent architecture and spatial design practice exploring the relationship between human experience, materiality and the built environment.",
+      "socialImageMediaId": null,
+      "noIndex": false
+    },
+    "home": {
+      "title": "MONOLITH — Architecture & Spatial Design",
+      "description": "MONOLITH is an independent architecture and spatial design practice exploring the relationship between human experience, materiality and the built environment.",
+      "socialImageMediaId": null,
+      "noIndex": false
+    },
+    "projects": {
+      "title": "Selected Works — MONOLITH",
+      "description": "Explore MONOLITH’s architectural investigations.",
+      "socialImageMediaId": null,
+      "noIndex": false
+    },
+    "projectDetails": {
+      "title": "Project Case Study — MONOLITH",
+      "description": "Explore the architecture and ideas behind a MONOLITH project.",
+      "socialImageMediaId": null,
+      "noIndex": false
+    },
+    "studio": {
+      "title": "The Studio — MONOLITH",
+      "description": "MONOLITH is an independent architecture and spatial design practice exploring the relationship between human experience, materiality and the built environment.",
+      "socialImageMediaId": null,
+      "noIndex": false
+    },
+    "contact": {
+      "title": "Contact — MONOLITH",
+      "description": "Start a conversation with MONOLITH.",
+      "socialImageMediaId": null,
+      "noIndex": false
+    }
+  }
+}

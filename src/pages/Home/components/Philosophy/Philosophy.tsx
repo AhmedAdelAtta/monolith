@@ -1,3 +1,4 @@
+import { useSection } from "../../../../content/siteContent";
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -6,25 +7,13 @@ import styles from "../../Home.module.css";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-const principles = [
-  {
-    number: "01",
-    title: "Material honesty",
-    description: "Materials expressed in their natural and essential form.",
-  },
-  {
-    number: "02",
-    title: "Spatial clarity",
-    description: "Architecture defined by proportion, movement and purpose.",
-  },
-  {
-    number: "03",
-    title: "Controlled light",
-    description: "Light and shadow treated as architectural materials.",
-  },
-];
-
 export default function Philosophy() {
+  const page = useSection("homepage");
+  const { philosophy } = page.content;
+  const photo = page.image(philosophy.imageMediaId, {
+    src: "/images/studio/philosophy.webp",
+    alt: "Concrete interior illuminated by a shaft of natural light",
+  });
   const root = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -76,20 +65,22 @@ export default function Philosophy() {
   return (
     <section ref={root} className={styles.philosophy}>
       <div className={styles.sectionMeta}>
-        <span>04 / The Philosophy</span>
+        <span>{philosophy.eyebrow}</span>
         <span>Study 001</span>
       </div>
 
       <div className={styles.philosophyFrame} data-philosophy-frame>
         <div className={styles.philosophyImage} data-philosophy-image>
-          <img
-            src="/images/studio/philosophy.webp"
-            alt="Concrete interior illuminated by a shaft of natural light"
-            loading="lazy"
-            onError={(event) => {
-              event.currentTarget.hidden = true;
-            }}
-          />
+          {photo && (
+            <img
+              src={photo.src}
+              alt={photo.alt}
+              loading="lazy"
+              onError={(event) => {
+                event.currentTarget.hidden = true;
+              }}
+            />
+          )}
         </div>
 
         <svg
@@ -140,26 +131,15 @@ export default function Philosophy() {
       </div>
 
       <div className={styles.philosophyContent}>
-        <h2>
-          Form follows
-          <br />
-          intention.
-        </h2>
+        <h2 style={{ whiteSpace: "pre-line" }}>{philosophy.title}</h2>
 
-        <p>
-          Every line has a purpose. Every material has a voice. Every space has
-          a reason to exist.
-        </p>
+        <p>{philosophy.description}</p>
       </div>
 
       <div className={styles.principles} data-principles>
-        {principles.map((principle) => (
-          <article
-            key={principle.number}
-            className={styles.principle}
-            data-principle
-          >
-            <span>{principle.number} /</span>
+        {philosophy.principles.map((principle, index) => (
+          <article key={index} className={styles.principle} data-principle>
+            <span>{String(index + 1).padStart(2, "0")} /</span>
             <h3>{principle.title}</h3>
             <p>{principle.description}</p>
           </article>

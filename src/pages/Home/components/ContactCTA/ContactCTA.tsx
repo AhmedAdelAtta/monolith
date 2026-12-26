@@ -1,5 +1,6 @@
+import { useSection } from "../../../../content/siteContent";
+import ContentLink from "../../../../content/ContentLink";
 import { useRef } from "react";
-import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -8,6 +9,7 @@ import styles from "../../Home.module.css";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export default function ContactCTA() {
+  const { contactCta } = useSection("homepage").content;
   const root = useRef<HTMLElement>(null);
   const magnetic = useRef<HTMLAnchorElement>(null);
 
@@ -106,26 +108,24 @@ export default function ContactCTA() {
       </div>
 
       <div className={styles.sectionMeta}>
-        <span>06 / Start a conversation</span>
+        <span>{contactCta.eyebrow}</span>
         <span>Monolith</span>
       </div>
 
       <div className={styles.contactContent}>
         <h2 className={styles.contactHeading}>
-          <span>
-            <span data-contact-word>LET'S</span>
-          </span>
-
-          <span>
-            <span data-contact-word>BUILD.</span>
-          </span>
+          {contactCta.titleLines.map((line, index) => (
+            <span key={index}>
+              <span data-contact-word>{line}</span>
+            </span>
+          ))}
         </h2>
 
-        <Link
+        <ContentLink
           ref={magnetic}
-          to="/contact"
+          link={contactCta.cta}
           className={styles.magneticButton}
-          aria-label="Contact the studio"
+          aria-label={contactCta.cta.label}
         >
           <span data-magnetic-inner>
             <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
@@ -136,12 +136,14 @@ export default function ContactCTA() {
               />
             </svg>
           </span>
-        </Link>
+        </ContentLink>
       </div>
 
       <div className={styles.contactBottom}>
-        <span>Space. Form. Silence.</span>
-        <Link to="/contact">Contact the studio ↗</Link>
+        <span>{contactCta.description}</span>
+        <ContentLink link={contactCta.cta}>
+          {contactCta.cta.label} ↗
+        </ContentLink>
       </div>
     </section>
   );

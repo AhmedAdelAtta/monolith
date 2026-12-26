@@ -7,10 +7,13 @@ import type {
   CategoryInput,
   LoginInput,
   MediaAsset,
+  MediaUsage,
   Project,
   ProjectInput,
   ReorderItem,
   SiteSectionEntry,
+  SiteDocument,
+  SiteSection,
 } from "../types/api";
 
 const API_BASE = "/api/v1";
@@ -210,6 +213,14 @@ export const api = {
       return read<MediaAsset[]>("/admin/media");
     },
 
+    get(id: string) {
+      return read<MediaAsset>(`/admin/media/${encodeURIComponent(id)}`);
+    },
+
+    usage(id: string) {
+      return read<MediaUsage>(`/admin/media/${encodeURIComponent(id)}/usage`);
+    },
+
     upload(file: File, alt: string, csrfToken: string) {
       const form = new FormData();
 
@@ -218,9 +229,56 @@ export const api = {
 
       return write<MediaAsset>("/admin/media", "POST", form, csrfToken);
     },
+
+    update(id: string, alt: string, csrfToken: string) {
+      return write<MediaAsset>(
+        `/admin/media/${encodeURIComponent(id)}`,
+        "PATCH",
+        { alt },
+        csrfToken,
+      );
+    },
+
+    replace(id: string, file: File, csrfToken: string, alt?: string) {
+      const form = new FormData();
+
+      form.append("file", file);
+
+      if (alt !== undefined) {
+        form.append("alt", alt);
+      }
+
+      return write<MediaAsset>(
+        `/admin/media/${encodeURIComponent(id)}/replace`,
+        "PUT",
+        form,
+        csrfToken,
+      );
+    },
+
+    remove(id: string, csrfToken: string) {
+      return request<void>(`/admin/media/${encodeURIComponent(id)}`, {
+        method: "DELETE",
+        csrfToken,
+      });
+    },
   },
 
   site: {
+    async get(section: SiteSection) {
+      const response = await request<ApiResponse<SiteDocument | null>>(`/admin/site/${section}`);
+      return response.data;
+    },
+
+    async update(section: SiteSection, content: unknown, csrfToken: string) {
+      const response = await request<ApiResponse<SiteDocument>>(`/admin/site/${section}`, {
+        method: "PUT",
+        body: JSON.stringify(content),
+        csrfToken,
+      });
+      return response.data;
+    },
+
     list() {
       return read<SiteSectionEntry[]>("/admin/site");
     },

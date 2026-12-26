@@ -1,5 +1,6 @@
+import { useSection } from "../../../../content/siteContent";
+import ContentLink from "../../../../content/ContentLink";
 import { useRef } from "react";
-import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -8,6 +9,12 @@ import styles from "../../Home.module.css";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export default function StudioPreview() {
+  const page = useSection("homepage");
+  const { studioPreview } = page.content;
+  const photo = page.image(studioPreview.imageMediaId, {
+    src: "/images/studio/model.webp",
+    alt: "Minimal architectural scale model in a design studio",
+  });
   const root = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -53,14 +60,16 @@ export default function StudioPreview() {
       <div className={styles.studioGrid}>
         <figure className={styles.studioFigure}>
           <div className={styles.studioImage} data-studio-image>
-            <img
-              src="/images/studio/model.webp"
-              alt="Minimal architectural scale model in a design studio"
-              loading="lazy"
-              onError={(event) => {
-                event.currentTarget.hidden = true;
-              }}
-            />
+            {photo && (
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                loading="lazy"
+                onError={(event) => {
+                  event.currentTarget.hidden = true;
+                }}
+              />
+            )}
           </div>
 
           <figcaption>
@@ -71,40 +80,35 @@ export default function StudioPreview() {
 
         <div className={styles.studioContent} data-studio-content>
           <span className={styles.sideLabel} data-studio-reveal>
-            Architecture beyond convention
+            {studioPreview.eyebrow}
           </span>
 
-          <h2 data-studio-reveal>
-            We question
-            <br />
-            the expected.
+          <h2 data-studio-reveal style={{ whiteSpace: "pre-line" }}>
+            {studioPreview.title}
           </h2>
 
-          <p data-studio-reveal>
-            MONOLITH is an independent architecture and spatial design practice
-            exploring the relationship between human experience, materiality and
-            the built environment.
-          </p>
+          {studioPreview.description
+            .split(/\n\s*\n/)
+            .map((paragraph, index) => (
+              <p key={index} data-studio-reveal>
+                {paragraph}
+              </p>
+            ))}
 
-          <p data-studio-reveal>
-            Our approach begins with reduction. We remove the unnecessary to
-            reveal the essential.
-          </p>
-
-          <Link to="/studio" className={styles.textLink} data-studio-reveal>
-            Discover the studio <span>↗</span>
-          </Link>
+          <ContentLink
+            link={studioPreview.cta}
+            className={styles.textLink}
+            data-studio-reveal
+          >
+            {studioPreview.cta.label} <span aria-hidden="true">↗</span>
+          </ContentLink>
         </div>
       </div>
 
       <div className={styles.studioMetrics}>
-        {[
-          ["04", "Concept projects"],
-          ["04", "Architectural disciplines"],
-          ["01", "Design philosophy"],
-        ].map(([number, label]) => (
-          <div key={label} className={styles.metric}>
-            <strong>{number}</strong>
+        {studioPreview.statistics.map(({ value, label }, index) => (
+          <div key={index} className={styles.metric}>
+            <strong>{value}</strong>
             <span>{label}</span>
           </div>
         ))}

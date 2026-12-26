@@ -1,10 +1,13 @@
 import { useState } from "react";
-import { NavLink } from "react-router-dom";
+import ContentLink from "../../../content/ContentLink";
+import { useSection } from "../../../content/siteContent";
 import Brand from "../../ui/Brand/Brand";
 import FullscreenMenu from "../FullscreenMenu/FullscreenMenu";
 import styles from "./Header.module.css";
 
 export default function Header() {
+  const { content: navigation } = useSection("navigation");
+  const { content: branding } = useSection("branding");
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -26,16 +29,25 @@ export default function Header() {
           <Brand />
 
           <span className={styles.descriptor}>
-            Architecture &amp;
-            <br />
-            Spatial Design
+            {branding.tagline === "Architecture & Spatial Design" ? (
+              <>
+                Architecture &amp;
+                <br />
+                Spatial Design
+              </>
+            ) : (
+              branding.tagline
+            )}
           </span>
         </div>
 
         <nav className={styles.navigation} aria-label="Main navigation">
-          <NavLink to="/projects">Projects</NavLink>
-          <NavLink to="/studio">Studio</NavLink>
-          <NavLink to="/contact">Contact</NavLink>
+          {navigation.links
+            .filter((link) => link.href !== "/")
+            .map((link, index) => (
+              <ContentLink key={index} link={link} nav />
+            ))}
+          {navigation.cta && <ContentLink link={navigation.cta} nav />}
         </nav>
       </header>
 

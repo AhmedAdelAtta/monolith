@@ -1,5 +1,4 @@
-export type ProjectCategory =
-  "Cultural" | "Residential" | "Experimental" | "Public";
+export type ProjectCategory = string;
 
 export interface ProjectImage {
   src: string;
@@ -19,7 +18,7 @@ export interface Project {
   status: string;
   description: string;
   concept: string;
-  cover: ProjectImage;
+  cover: ProjectImage | null;
   gallery: ProjectImage[];
   featured: boolean;
 }

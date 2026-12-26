@@ -6,24 +6,15 @@ import { Flip } from "gsap/Flip";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
-import { projects } from "../../data/projects";
-import type { ProjectCategory } from "../../types/project";
+import { useProjects } from "../../content/siteContent";
 import DistortionImage from "../../components/webgl/DistortionImage/DistortionImage";
 
 import styles from "./Projects.module.css";
 
 gsap.registerPlugin(Flip, ScrollTrigger, useGSAP);
 
-type Category = "All" | ProjectCategory;
+type Category = string | null;
 type ViewMode = "grid" | "list";
-
-const categories: Category[] = [
-  "All",
-  "Cultural",
-  "Residential",
-  "Experimental",
-  "Public",
-];
 
 function GridIcon() {
   return (
@@ -77,14 +68,19 @@ function ArrowIcon() {
 }
 
 export default function Projects() {
+  const projects = useProjects() ?? [];
+  const categories = [
+    null,
+    ...new Set(projects.map((project) => project.category)),
+  ];
   const root = useRef<HTMLElement>(null);
   const collection = useRef<HTMLDivElement>(null);
 
-  const [category, setCategory] = useState<Category>("All");
+  const [category, setCategory] = useState<Category>(null);
   const [view, setView] = useState<ViewMode>("grid");
 
   const visibleCount = projects.filter(
-    (project) => category === "All" || project.category === category,
+    (project) => category === null || project.category === category,
   ).length;
 
   const { contextSafe } = useGSAP(
@@ -271,18 +267,18 @@ export default function Projects() {
         >
           {categories.map((item) => {
             const count = projects.filter(
-              (project) => item === "All" || project.category === item,
+              (project) => item === null || project.category === item,
             ).length;
 
             return (
               <button
-                key={item}
+                key={item === null ? "all" : `category:${item}`}
                 type="button"
                 className={styles.filterButton}
                 aria-pressed={category === item}
                 onClick={() => updateLayout(item, view)}
               >
-                {item}
+                {item ?? "All"}
 
                 <sup>{String(count).padStart(2, "0")}</sup>
               </button>
@@ -333,17 +329,19 @@ export default function Projects() {
             data-project-card
             data-flip-id={project.id}
             className={styles.project}
-            hidden={category !== "All" && project.category !== category}
+            hidden={category !== null && project.category !== category}
           >
             <Link
               to={`/projects/${project.slug}`}
               className={styles.projectLink}
             >
               <div className={styles.projectImage} data-archive-image>
-                <DistortionImage
-                  src={project.cover.src}
-                  alt={project.cover.alt}
-                />
+                {project.cover && (
+                  <DistortionImage
+                    src={project.cover.src}
+                    alt={project.cover.alt}
+                  />
+                )}
 
                 <div className={styles.imageOverlay} />
 
@@ -383,6 +381,10 @@ export default function Projects() {
           </article>
         ))}
       </div>
+
+      {projects.length === 0 && (
+        <p role="status">No projects are published yet.</p>
+      )}
 
       <footer className={styles.archiveFooter}>
         <span className="technical-label">

@@ -1,0 +1,238 @@
+.studio {
+  background: var(--color-limestone);
+  color: var(--color-carbon);
+}
+
+.hero,
+.story,
+.methodHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 7vw, 9rem);
+}
+
+.hero {
+  align-items: end;
+  padding-block: clamp(7.5rem, 14vw, 14rem) clamp(2.5rem, 6vw, 6rem);
+}
+
+.title,
+.sectionTitle {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.title {
+  max-inline-size: 11ch;
+  margin-block-start: 1.2rem;
+  font-size: clamp(3.75rem, 9.75vw, 11rem);
+}
+
+.intro,
+.storyCopy p,
+.methodHeader p {
+  max-inline-size: 41ch;
+  color: var(--color-muted);
+  font-size: clamp(1rem, 1.5vw, 1.35rem);
+  white-space: pre-line;
+}
+
+.heroFrame {
+  aspect-ratio: 2.1;
+  overflow: clip;
+  background: var(--color-carbon);
+}
+
+.heroFrame img,
+.storyFrame img,
+.member img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.heroFrame img {
+  scale: 1.12;
+}
+
+.story {
+  align-items: center;
+  padding-block: var(--section-space);
+}
+
+.story[data-has-image="true"] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+}
+
+.sectionTitle {
+  font-size: clamp(2.8rem, 6.25vw, 7rem);
+}
+
+.storyCopy p {
+  margin-block-start: 1.5rem;
+}
+
+.storyFrame {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--color-carbon);
+}
+
+.method {
+  background: var(--color-carbon);
+  color: var(--color-paper);
+}
+
+.methodInner,
+.team {
+  padding-block: var(--section-space);
+}
+
+.methodHeader {
+  align-items: end;
+}
+
+.methodHeader p,
+.principles p {
+  color: var(--color-limestone);
+}
+
+.principles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: clamp(1.3rem, 3vw, 3.5rem);
+  padding: 0;
+  margin: clamp(2rem, 5vw, 5rem) 0 0;
+  list-style: none;
+}
+
+.principles li {
+  min-width: 0;
+  border-top: 1px solid rgb(232 230 223 / 32%);
+  padding-top: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.principles h3,
+.member h3 {
+  margin-block: 0.8rem;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.statistics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: clamp(1.25rem, 3vw, 3rem);
+  border-top: 1px solid rgb(232 230 223 / 32%);
+  padding-top: 2rem;
+  margin: clamp(2.5rem, 7vw, 7rem) 0 0;
+}
+
+.statistics > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.5rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.statistics dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.75vw, 5rem);
+  line-height: 1.08;
+}
+
+.teamGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: clamp(2rem, 4vw, 4rem);
+  margin-block-start: 2rem;
+}
+
+.member {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.member img {
+  height: auto;
+  aspect-ratio: 4 / 5;
+  background: var(--color-carbon);
+}
+
+.member p + p {
+  margin-block-start: 0.6rem;
+}
+
+.closing {
+  padding-block: clamp(3rem, 8vw, 8rem);
+}
+
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding-block: 1.2rem;
+  border-block: 1px solid var(--color-border);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 5.7vw, 5rem);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.cta span:last-child {
+  flex: none;
+  color: var(--color-accent);
+  transition: translate 240ms var(--ease-out);
+}
+
+.cta:is(:hover, :focus-visible) span:last-child {
+  translate: 0.12em -0.12em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .studio[data-ready="true"] :is(.heroCopy, .intro) {
+    animation: studio-enter 750ms var(--ease-out) both;
+  }
+
+  .studio[data-ready="true"] .intro {
+    animation-delay: 100ms;
+  }
+
+  @keyframes studio-enter {
+    from {
+      opacity: 0;
+      translate: 0 1.15rem;
+    }
+  }
+}
+
+@media (width < 52rem) {
+  .hero,
+  .story,
+  .story[data-has-image="true"],
+  .methodHeader {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .heroFrame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .heroFrame img {
+    scale: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta span:last-child {
+    transition: none;
+  }
+
+  .cta:is(:hover, :focus-visible) span:last-child {
+    translate: none;
+  }
+}

@@ -244,34 +244,59 @@ export function createMediaService(
 
   // UPLOAD IMAGE
 
+  async function saveImage(
+    id: string,
+    buffer: Buffer,
+    originalFilename: string,
+    alt: string,
+  ) {
+    const processed = await processImage(buffer, originalFilename);
+    const now = new Date();
+
+    let created: boolean;
+
+    try {
+      const result = db
+        .insert(media)
+        .values({ id, ...processed, alt, createdAt: now, updatedAt: now })
+        .onConflictDoNothing({ target: media.id })
+        .run();
+
+      created = result.changes === 1;
+    } catch (error) {
+      removeImageFiles(processed);
+      throw error;
+    }
+
+    if (!created) removeImageFiles(processed);
+
+    return { image: requireMedia(id), created };
+  }
+
   async function uploadMedia(
     buffer: Buffer,
     originalFilename: string,
     alt = "",
   ) {
-    const processed = await processImage(buffer, originalFilename);
+    const { image } = await saveImage(
+      randomUUID(),
+      buffer,
+      originalFilename,
+      alt,
+    );
+    return image;
+  }
 
-    const id = randomUUID();
+  async function importMedia(
+    id: string,
+    buffer: Buffer,
+    originalFilename: string,
+    alt: string,
+  ) {
+    const existing = getMedia(id);
+    if (existing) return { image: existing, created: false };
 
-    const now = new Date();
-
-    try {
-      db.insert(media)
-        .values({
-          id,
-          ...processed,
-          alt,
-          createdAt: now,
-          updatedAt: now,
-        })
-        .run();
-    } catch (error) {
-      removeImageFiles(processed);
-
-      throw error;
-    }
-
-    return requireMedia(id);
+    return saveImage(id, buffer, originalFilename, alt);
   }
 
   // UPDATE MEDIA METADATA
@@ -402,6 +427,7 @@ export function createMediaService(
     getMedia,
     requireMedia,
     uploadMedia,
+    importMedia,
     updateMedia,
     replaceMedia,
     getMediaUsage,

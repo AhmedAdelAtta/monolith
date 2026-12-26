@@ -13,9 +13,10 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx src/database/migrate.ts",
-    "setup": "npm run db:migrate && npm run db:seed:admin",
+    "setup": "npm run db:migrate && npm run db:seed:admin && npm run db:seed:content",
     "test": "tsx --test src/database/database.test.ts src/app.test.ts src/auth/auth.test.ts src/routes/content.test.ts src/routes/site.test.ts src/routes/media.test.ts",
-    "db:seed:admin": "tsx src/database/seed-admin.ts"
+    "db:seed:admin": "tsx src/database/seed-admin.ts",
+    "db:seed:content": "tsx src/database/seed-content.ts"
   },
   "dependencies": {
     "better-sqlite3": "^13.2.0",

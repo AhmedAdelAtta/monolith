@@ -149,3 +149,16 @@ export interface ReorderItem {
   id: string;
   position: number;
 }
+
+export interface MediaProjectReference {
+  id: string;
+  title: string;
+  slug: string;
+}
+
+export interface MediaUsage {
+  coverProjects: MediaProjectReference[];
+  galleryProjects: MediaProjectReference[];
+  websiteSections: SiteSection[];
+  inUse: boolean;
+}

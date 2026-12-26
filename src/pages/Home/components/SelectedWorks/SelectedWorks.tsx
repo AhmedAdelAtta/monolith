@@ -1,10 +1,11 @@
+import { useSection, useProjects } from "../../../../content/siteContent";
+import ContentLink from "../../../../content/ContentLink";
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-import { featuredProjects } from "../../../../data/projects";
 import DistortionImage from "../../../../components/webgl/DistortionImage/DistortionImage";
 
 import styles from "../../Home.module.css";
@@ -12,6 +13,11 @@ import styles from "../../Home.module.css";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export default function SelectedWorks() {
+  const { selectedWorks } = useSection("homepage").content;
+  const featuredProjects = (useProjects() ?? []).filter(
+    (project) => project.featured,
+  );
+  const featuredCount = featuredProjects.length;
   const root = useRef<HTMLElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
@@ -52,8 +58,8 @@ export default function SelectedWorks() {
 
                 if (counter.current) {
                   const index = Math.min(
-                    featuredProjects.length,
-                    Math.floor(self.progress * featuredProjects.length) + 1,
+                    featuredCount,
+                    Math.floor(self.progress * featuredCount) + 1,
                   );
 
                   counter.current.textContent = String(index).padStart(2, "0");
@@ -95,27 +101,30 @@ export default function SelectedWorks() {
 
       return () => media.revert();
     },
-    { scope: root },
+    { scope: root, dependencies: [featuredCount], revertOnUpdate: true },
   );
 
   return (
     <section ref={root} className={styles.works}>
       <div className={styles.sectionMeta}>
-        <span>03 / Selected Works</span>
+        <span>{selectedWorks.eyebrow}</span>
 
         <span>
-          <span ref={counter}>01</span>
+          <span ref={counter}>{featuredCount ? "01" : "00"}</span>
           {" — "}
-          {String(featuredProjects.length).padStart(2, "0")}
+          {String(featuredCount).padStart(2, "0")}
         </span>
       </div>
 
       <div className={styles.worksHeading}>
-        <h2>Structures of meaning.</h2>
+        <div>
+          <h2>{selectedWorks.title}</h2>
+          {selectedWorks.description && <p>{selectedWorks.description}</p>}
+        </div>
 
-        <Link to="/projects" className={styles.textLink}>
-          All projects <span>↗</span>
-        </Link>
+        <ContentLink link={selectedWorks.cta} className={styles.textLink}>
+          {selectedWorks.cta.label} <span aria-hidden="true">↗</span>
+        </ContentLink>
       </div>
 
       <div ref={viewport} className={styles.worksViewport}>
@@ -131,10 +140,12 @@ export default function SelectedWorks() {
                 className={styles.projectLink}
               >
                 <div className={styles.projectImage}>
-                  <DistortionImage
-                    src={project.cover.src}
-                    alt={project.cover.alt}
-                  />
+                  {project.cover && (
+                    <DistortionImage
+                      src={project.cover.src}
+                      alt={project.cover.alt}
+                    />
+                  )}
 
                   <span className={styles.projectNumber}>{project.number}</span>
 

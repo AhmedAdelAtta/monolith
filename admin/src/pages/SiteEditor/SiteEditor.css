@@ -1,0 +1,102 @@
+.site-editor {
+  max-width: 62rem;
+}
+
+.site-editor-form,
+.site-editor-group {
+  display: grid;
+  gap: 1rem;
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.site-editor-form {
+  padding: 0;
+  border: 0;
+}
+
+.site-editor-group {
+  padding: 1rem;
+  border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+}
+
+.site-editor-group > legend {
+  padding-inline: 0.4rem;
+  font-weight: 600;
+}
+
+.site-editor-group > button {
+  justify-self: start;
+}
+
+.site-editor-field {
+  display: grid;
+  flex: 1;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.site-editor-field :is(input, select, textarea) {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  background: transparent;
+  color: inherit;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: 0.25rem;
+  font: inherit;
+}
+
+.site-editor-field select option {
+  background: Canvas;
+  color: CanvasText;
+}
+
+.site-editor-field textarea {
+  resize: vertical;
+}
+
+.site-editor-item,
+.site-editor-check,
+.site-editor-media,
+.site-editor-actions {
+  gap: 0.65rem;
+}
+
+.site-editor-item {
+  display: grid;
+}
+
+.site-editor-check,
+.site-editor-media,
+.site-editor-actions {
+  display: flex;
+  align-items: center;
+}
+
+.site-editor-media img {
+  object-fit: cover;
+}
+
+.site-editor-actions {
+  flex-wrap: wrap;
+}
+
+.site-editor-actions button:not(.button) {
+  min-height: 2rem;
+  padding-inline: 0.6rem;
+  color: inherit;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: 0.25rem;
+  font: inherit;
+}
+
+.site-editor button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.site-editor :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
