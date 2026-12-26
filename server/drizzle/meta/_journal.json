@@ -15,6 +15,13 @@
       "when": 1798142434835,
       "tag": "0001_ambiguous_old_lace",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798284892694,
+      "tag": "0002_adorable_menace",
+      "breakpoints": true
     }
   ]
 }
