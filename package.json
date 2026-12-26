@@ -4,8 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "concurrently -k -n WEB,API -c cyan,yellow \"npm:dev:web\" \"npm:dev:server\"",
-    "build": "npm run build:web && npm run build:server",
+    "dev": "concurrently -k -n WEB,API,ADMIN -c cyan,yellow,magenta \"npm:dev:web\" \"npm:dev:server\" \"npm:dev:admin\"",
+    "build": "npm run build:web && npm run build:server && npm run build:admin",
     "lint": "eslint .",
     "preview": "vite preview",
     "dev:web": "vite",
@@ -15,7 +15,9 @@
     "setup": "npm run setup -w @monolith/server",
     "test": "npm run test -w @monolith/server",
     "db:generate": "npm run db:generate -w @monolith/server",
-    "db:migrate": "npm run db:migrate -w @monolith/server"
+    "db:migrate": "npm run db:migrate -w @monolith/server",
+    "dev:admin": "npm run dev -w @monolith/admin",
+    "build:admin": "npm run build -w @monolith/admin"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.2",
@@ -50,7 +52,8 @@
     "vite": "^8.4.5"
   },
   "workspaces": [
-    "server"
+    "server",
+    "admin"
   ],
   "engines": {
     "node": ">=24.0.0 <25"
