@@ -3,9 +3,13 @@ import type { ErrorRequestHandler } from "express";
 
 import cors from "cors";
 import helmet from "helmet";
+import cookieParser from "cookie-parser";
 
 import { env } from "./config/env.js";
+
 import type { DatabaseConnection } from "./database/client.js";
+
+import { createAuthRouter } from "./routes/auth.routes.js";
 
 export function createApp(connection: DatabaseConnection) {
   const app = express();
@@ -39,6 +43,8 @@ export function createApp(connection: DatabaseConnection) {
     }),
   );
 
+  app.use(cookieParser());
+
   app.get("/api/v1/health", (_request, response) => {
     response.setHeader("Cache-Control", "no-store");
 
@@ -59,6 +65,8 @@ export function createApp(connection: DatabaseConnection) {
       });
     }
   });
+
+  app.use("/api/v1/auth", createAuthRouter(connection));
 
   app.use((_request, response) => {
     response.status(404).json({

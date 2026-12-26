@@ -13,19 +13,23 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx src/database/migrate.ts",
-    "setup": "npm run db:migrate",
-    "test": "tsx --test src/database/database.test.ts src/app.test.ts"
+    "setup": "npm run db:migrate && npm run db:seed:admin",
+    "test": "tsx --test src/database/database.test.ts src/app.test.ts src/auth/auth.test.ts",
+    "db:seed:admin": "tsx src/database/seed-admin.ts"
   },
   "dependencies": {
     "better-sqlite3": "^13.2.0",
+    "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "drizzle-orm": "^0.45.4",
     "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
     "helmet": "^9.0.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/better-sqlite3": "^9.6.0",
+    "@types/cookie-parser": "^1.4.10",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/node": "^24.19.5",
