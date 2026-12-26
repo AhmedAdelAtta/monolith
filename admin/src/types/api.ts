@@ -122,3 +122,30 @@ export interface SiteSectionEntry {
   section: SiteSection;
   document: SiteDocument | null;
 }
+
+export type CategoryInput = Pick<Category, "name" | "slug" | "position">;
+
+export type ProjectInput = Pick<
+  Project,
+  | "number"
+  | "slug"
+  | "title"
+  | "subtitle"
+  | "categoryId"
+  | "year"
+  | "location"
+  | "area"
+  | "status"
+  | "description"
+  | "concept"
+  | "coverMediaId"
+  | "galleryMediaIds"
+  | "featured"
+  | "publicationStatus"
+  | "position"
+>;
+
+export interface ReorderItem {
+  id: string;
+  position: number;
+}

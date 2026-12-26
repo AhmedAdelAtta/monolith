@@ -160,6 +160,14 @@ export function createAdminContentRouter(connection: DatabaseConnection) {
     });
   });
 
+  router.put("/categories/reorder", (request, response) => {
+    const input = reorderSchema.parse(request.body);
+
+    response.json({
+      data: content.reorderCategories(input),
+    });
+  });
+
   router.put("/categories/:id", (request, response) => {
     const input = categorySchema.parse(request.body);
 

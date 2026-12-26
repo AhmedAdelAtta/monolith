@@ -7,10 +7,12 @@ import { useAuth } from "./hooks/useAuth";
 import AdminLayout from "./components/layout/AdminLayout";
 
 import Login from "./pages/Login/Login";
-
 import Overview from "./pages/Overview/Overview";
-
 import Placeholder from "./pages/Placeholder/Placeholder";
+
+import Projects from "./pages/Projects/Projects";
+import ProjectEditor from "./pages/ProjectEditor/ProjectEditor";
+import Categories from "./pages/Categories/Categories";
 
 function SessionBoundary() {
   const auth = useAuth();
@@ -75,25 +77,13 @@ export default function App() {
           <Route element={<AdminLayout />}>
             <Route index element={<Overview />} />
 
-            <Route
-              path="/projects"
-              element={
-                <Placeholder
-                  title="Projects"
-                  description="Manage your architectural portfolio."
-                />
-              }
-            />
+            <Route path="/projects" element={<Projects />} />
 
-            <Route
-              path="/categories"
-              element={
-                <Placeholder
-                  title="Categories"
-                  description="Organize your project collections."
-                />
-              }
-            />
+            <Route path="/projects/new" element={<ProjectEditor />} />
+
+            <Route path="/projects/:id/edit" element={<ProjectEditor />} />
+
+            <Route path="/categories" element={<Categories />} />
 
             <Route
               path="/media"

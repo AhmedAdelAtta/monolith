@@ -91,6 +91,25 @@ export function createContentService(connection: DatabaseConnection) {
     return requireCategory(id);
   }
 
+  function reorderCategories(input: ReorderInput) {
+    db.transaction((transaction) => {
+      for (const item of input.items) {
+        requireCategory(item.id);
+
+        transaction
+          .update(categories)
+          .set({
+            position: item.position,
+            updatedAt: new Date(),
+          })
+          .where(eq(categories.id, item.id))
+          .run();
+      }
+    });
+
+    return listCategories();
+  }
+
   function deleteCategory(id: string) {
     requireCategory(id);
 
@@ -434,6 +453,7 @@ export function createContentService(connection: DatabaseConnection) {
     createCategory,
     updateCategory,
     deleteCategory,
+    reorderCategories,
 
     listMedia,
     getMedia,
