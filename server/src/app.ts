@@ -1,4 +1,5 @@
 import express from "express";
+
 import type { ErrorRequestHandler } from "express";
 
 import cors from "cors";
@@ -10,12 +11,23 @@ import { env } from "./config/env.js";
 import type { DatabaseConnection } from "./database/client.js";
 
 import { createAuthRouter } from "./routes/auth.routes.js";
+
 import {
   createPublicContentRouter,
   createAdminContentRouter,
 } from "./routes/content.routes.js";
 
-export function createApp(connection: DatabaseConnection) {
+import {
+  createPublicSiteRouter,
+  createAdminSiteRouter,
+} from "./routes/site.routes.js";
+
+import { createMediaRouter } from "./routes/media.routes.js";
+
+export function createApp(
+  connection: DatabaseConnection,
+  mediaPath = env.mediaPath,
+) {
   const app = express();
 
   app.disable("x-powered-by");
@@ -41,6 +53,29 @@ export function createApp(connection: DatabaseConnection) {
     }),
   );
 
+  // PUBLIC MEDIA FILES
+
+  app.use(
+    "/media",
+
+    (_request, response, next) => {
+      response.setHeader("Cross-Origin-Resource-Policy", "cross-origin");
+
+      next();
+    },
+
+    express.static(mediaPath, {
+      dotfiles: "deny",
+      index: false,
+      redirect: false,
+      maxAge: "1y",
+      immutable: true,
+      fallthrough: true,
+    }),
+  );
+
+  // REQUEST PARSING
+
   app.use(
     express.json({
       limit: "1mb",
@@ -48,6 +83,8 @@ export function createApp(connection: DatabaseConnection) {
   );
 
   app.use(cookieParser());
+
+  // HEALTH CHECK
 
   app.get("/api/v1/health", (_request, response) => {
     response.setHeader("Cache-Control", "no-store");
@@ -70,11 +107,27 @@ export function createApp(connection: DatabaseConnection) {
     }
   });
 
+  // AUTHENTICATION
+
   app.use("/api/v1/auth", createAuthRouter(connection));
+
+  // WEBSITE CONTENT
+
+  app.use("/api/v1/public/site", createPublicSiteRouter(connection));
+
+  app.use("/api/v1/admin/site", createAdminSiteRouter(connection));
+
+  // MEDIA MANAGEMENT
+
+  app.use("/api/v1/admin/media", createMediaRouter(connection, mediaPath));
+
+  // PROJECT AND CATEGORY CONTENT
 
   app.use("/api/v1/public", createPublicContentRouter(connection));
 
   app.use("/api/v1/admin", createAdminContentRouter(connection));
+
+  // NOT FOUND
 
   app.use((_request, response) => {
     response.status(404).json({
@@ -84,6 +137,8 @@ export function createApp(connection: DatabaseConnection) {
       },
     });
   });
+
+  // GLOBAL ERROR HANDLER
 
   const errorHandler: ErrorRequestHandler = (
     error,

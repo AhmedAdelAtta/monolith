@@ -14,7 +14,7 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx src/database/migrate.ts",
     "setup": "npm run db:migrate && npm run db:seed:admin",
-    "test": "tsx --test src/database/database.test.ts src/app.test.ts src/auth/auth.test.ts src/routes/content.test.ts",
+    "test": "tsx --test src/database/database.test.ts src/app.test.ts src/auth/auth.test.ts src/routes/content.test.ts src/routes/site.test.ts src/routes/media.test.ts",
     "db:seed:admin": "tsx src/database/seed-admin.ts"
   },
   "dependencies": {
@@ -25,6 +25,8 @@
     "express": "^5.3.0",
     "express-rate-limit": "^8.7.6",
     "helmet": "^9.0.0",
+    "multer": "^2.5.0",
+    "sharp": "^0.35.6",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -32,6 +34,7 @@
     "@types/cookie-parser": "^1.4.10",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
+    "@types/multer": "^2.3.0",
     "@types/node": "^24.19.5",
     "drizzle-kit": "^0.31.11",
     "tsx": "^4.23.16",

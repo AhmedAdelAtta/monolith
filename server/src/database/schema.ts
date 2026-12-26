@@ -87,6 +87,8 @@ export const media = sqliteTable("media", {
 
   src: text("src").notNull().unique(),
 
+  thumbnailSrc: text("thumbnail_src"),
+
   filename: text("filename").notNull(),
 
   alt: text("alt").notNull().default(""),
