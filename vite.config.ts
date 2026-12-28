@@ -9,9 +9,6 @@ const proxy = { "/api": apiTarget, "/media": apiTarget };
 export default defineConfig({
   server: { proxy },
   preview: { proxy },
-  devtools: {
-    // Remove this `apply` property to enable devtools for build as well
-    apply: "serve",
-  },
+  devtools: false,
   plugins: [react()],
 });

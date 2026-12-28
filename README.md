@@ -2,7 +2,7 @@
 
 MONOLITH is a fictional architecture studio with an animated public website and a self-hosted content dashboard. The project pairs architectural photography and typography with a CMS for managing projects, images, and site content.
 
-![MONOLITH homepage with oversized typography and architectural photography](docs/screenshots/home-desktop.png)
+![MONOLITH homepage with oversized typography and architectural photography](docs/screenshots/home-desktop-1.png)
 
 ## What to explore
 
@@ -71,19 +71,19 @@ SQLite data and processed uploads live under `server/storage/` by default. A fre
 
 ### Project archive
 
-![MONOLITH project archive in grid view with category filters](docs/screenshots/archive-desktop.png)
+![MONOLITH project archive in grid view with category filters](docs/screenshots/archive-desktop-1.png)
 
 ### Project case study
 
-![The Void case study with its architectural hero image](docs/screenshots/case-study-desktop.png)
+![The Void case study with its architectural hero image](docs/screenshots/case-study-desktop-1.png)
 
 ### Media Library
 
-![The MONOLITH dashboard with starter media and the image inspector open](docs/screenshots/admin-media-desktop.png)
+![The MONOLITH dashboard with starter media and the image inspector open](docs/screenshots/admin-media-desktop-1.png)
 
 ### Studio on mobile
 
-<img src="docs/screenshots/studio-mobile.png" alt="The responsive MONOLITH Studio page on mobile" width="320">
+<img src="docs/screenshots/studio-mobile-1.png" alt="The responsive MONOLITH Studio page on mobile" width="320">
 
 ## Stack
 
