@@ -1,5 +1,16 @@
 # MONOLITH
 
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![GSAP](https://img.shields.io/badge/GSAP-88CE02?logo=gsap&logoColor=black)
+![Three.js](https://img.shields.io/badge/Three.js-000000?logo=threedotjs&logoColor=white)
+![Lenis](https://img.shields.io/badge/Lenis-333333)
+![Node.js 24](https://img.shields.io/badge/Node.js-24-339933?logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?logo=express&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
+![Drizzle ORM](https://img.shields.io/badge/Drizzle%20ORM-C5F74F?logo=drizzle&logoColor=black)
+
 MONOLITH is a fictional architecture studio with an animated public website and a self-hosted content dashboard. The project pairs architectural photography and typography with a CMS for managing projects, images, and site content.
 
 ![MONOLITH homepage with oversized typography and architectural photography](docs/screenshots/home-desktop-1.png)
